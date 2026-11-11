@@ -15,6 +15,7 @@
 #include <deque>
 #include <vector>
 #include <stdexcept>
+#include <filesystem>
 
 using namespace std::chrono;
 
@@ -545,9 +546,9 @@ std::vector<share*> process_bytecode(
 	ABYParty* party) {
 	// std::cout << "LOG: processing function: " << fn << std::endl;
 	auto path = bytecode_paths->at(fn);
+	if (!fs::exists(path)) throw std::runtime_error("Bytecode file doesn't exist -- "+path);
 	std::ifstream file(path);
-	assert(("Bytecode file exists.", file.is_open()));
-	if (!file.is_open()) throw std::runtime_error("Bytecode file doesn't exist -- "+path);
+	assert(("Coud not access file.", file.is_open()));
 
 	std::vector<share*> out;
 	std::string str;
